@@ -25,3 +25,7 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Apuntes personales para la defensa
+/docs/presentacion.md
+/docs/diagrama-copo-de-nieve.md

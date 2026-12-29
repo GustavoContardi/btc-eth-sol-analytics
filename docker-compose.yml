@@ -21,6 +21,7 @@ services:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./sql:/sql:ro
     # Memoria compartida para las consultas en paralelo (el valor por defecto es 64 MB)
     shm_size: 1gb
     command:

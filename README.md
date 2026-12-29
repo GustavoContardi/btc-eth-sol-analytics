@@ -3,6 +3,7 @@
 Trabajo Final Integrador de Bases de Datos Masivas (UNLu): data warehouse para comparar la saturación de bloques y las comisiones en Bitcoin, Ethereum y Solana.
 
 - [Propuesta](<docs/Propuesta N1 - Trabajo Final Integrador.md>)
+- [Modelo multidimensional](docs/modelo.md)
 - [Decisiones y desvíos de la propuesta](docs/decisiones.md)
 
 ## Arquitectura
@@ -16,7 +17,8 @@ Binance  ─┘
 | Carpeta | Contenido |
 |---|---|
 | `sql/extraccion/` | Consultas de BigQuery por red |
-| `sql/ddl/` | Dimensiones y tablas de hechos |
+| `sql/crear_dw.sql` | Crea el data warehouse completo |
+| `sql/ddl/` | Dimensiones, tablas de hechos y particiones |
 | `sql/agregados/` | Tablas de agregados |
 | `etl/` | Extracción, transformación y carga |
 | `validacion/` | Controles contra las fuentes |
@@ -36,6 +38,14 @@ Binance  ─┘
    ```bash
    docker compose run --rm --build etl etl/verificar_entorno.py
    ```
+
+4. Crear el data warehouse:
+
+   ```bash
+   docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /sql/crear_dw.sql'
+   ```
+
+   Si el esquema `dw` ya existe, el script falla sin modificar nada. Las tablas de hechos quedan vacías hasta la etapa de extracción.
 
 Para detener los contenedores se usa `docker compose down`. Con la opción `-v` también **se borra el data warehouse**.
 
